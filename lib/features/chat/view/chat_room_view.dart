@@ -51,7 +51,7 @@ class _ChatRoomViewState extends ConsumerState<ChatRoomView> {
                 IconButton(
                   icon: const Icon(Icons.send),
                   onPressed: () {
-                    chatVM.sendMessage('user123', messageController.text);
+                    chatVM.sendMessage(senderId: 'user123', text: messageController.text);
                     messageController.clear();
                   },
                 ),

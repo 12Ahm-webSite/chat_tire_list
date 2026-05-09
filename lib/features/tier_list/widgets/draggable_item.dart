@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import '../../../core/utils/image_helpers.dart';
 import '../../../data/models/tier_item_model.dart';
 
+/// عنصر قابل للسحب مع تخزين مؤقت للصور
 class DraggableItem extends StatelessWidget {
   final TierItemModel item;
   final String fromTierId;
@@ -18,9 +20,12 @@ class DraggableItem extends StatelessWidget {
         'itemId': item.id,
         'fromTierId': fromTierId,
       },
-      feedback: Opacity(
-        opacity: 0.7,
-        child: _itemBox(),
+      feedback: Material(
+        color: Colors.transparent,
+        child: Opacity(
+          opacity: 0.8,
+          child: _itemBox(size: 60),
+        ),
       ),
       childWhenDragging: Opacity(
         opacity: 0.3,
@@ -30,18 +35,41 @@ class DraggableItem extends StatelessWidget {
     );
   }
 
-  Widget _itemBox() {
+  Widget _itemBox({double size = 70}) {
     return Container(
-      width: 70,
-      height: 70,
+      width: size,
+      height: size,
       margin: const EdgeInsets.all(4),
       decoration: BoxDecoration(
         color: Colors.grey.shade800,
         borderRadius: BorderRadius.circular(6),
-        image: DecorationImage(
-          image: NetworkImage(item.imageUrl),
-          fit: BoxFit.cover,
-        ),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Stack(
+        children: [
+          buildSmartImage(item.imageUrl, width: size, height: size),
+          // شارة عدد الأصوات
+          if (item.voteCount > 0)
+            Positioned(
+              bottom: 2,
+              right: 2,
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
+                decoration: BoxDecoration(
+                  color: Colors.black87,
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Text(
+                  '${item.voteCount}',
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 10,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            ),
+        ],
       ),
     );
   }

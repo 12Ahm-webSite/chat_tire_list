@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import '../../../core/utils/image_helpers.dart';
 import '../../../data/models/tier_item_model.dart';
 
+/// ويدجت عنصر Tier مع صور مخزنة مؤقتاً
 class TierItemWidget extends StatelessWidget {
   final TierItemModel tierItem;
   final String fromTierId;
@@ -18,26 +20,26 @@ class TierItemWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Draggable<String>(
       data: tierItem.id,
-      feedback: Opacity(
-        opacity: 0.7,
-        child: Image.network(
-          tierItem.imageUrl,
-          width: 80,
-          height: 80,
+      feedback: Material(
+        color: Colors.transparent,
+        child: Opacity(
+          opacity: 0.7,
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(6),
+            child: buildSmartImage(tierItem.imageUrl, width: 60, height: 60),
+          ),
         ),
       ),
       childWhenDragging: Opacity(
         opacity: 0.3,
-        child: Image.network(
-          tierItem.imageUrl,
-          width: 80,
-          height: 80,
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(6),
+          child: buildSmartImage(tierItem.imageUrl, width: 80, height: 80),
         ),
       ),
-      child: Image.network(
-        tierItem.imageUrl,
-        width: 80,
-        height: 80,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(6),
+        child: buildSmartImage(tierItem.imageUrl, width: 80, height: 80),
       ),
     );
   }

@@ -4,8 +4,6 @@ import '../viewmodel/tier_viewmodel.dart';
 import '../../../core/constants/colors.dart';
 import '../../../core/constants/sizes.dart';
 import '../../../data/models/tier_model.dart';
-import '../../../data/models/tier_item_model.dart';
-import '../../../data/models/tier_list_model.dart';
 
 class CreateTierView extends ConsumerStatefulWidget {
   const CreateTierView({super.key});
@@ -41,27 +39,27 @@ class _CreateTierViewState extends ConsumerState<CreateTierView> {
                   TierRowModel(
                       id: 'S',
                       title: 'S',
-                      color: AppColors.tierS.value,
+                      color: AppColors.tierS.toARGB32(),
                       items: []),
                   TierRowModel(
                       id: 'A',
                       title: 'A',
-                      color: AppColors.tierA.value,
+                      color: AppColors.tierA.toARGB32(),
                       items: []),
                   TierRowModel(
                       id: 'B',
                       title: 'B',
-                      color: AppColors.tierB.value,
+                      color: AppColors.tierB.toARGB32(),
                       items: []),
                   TierRowModel(
                       id: 'C',
                       title: 'C',
-                      color: AppColors.tierC.value,
+                      color: AppColors.tierC.toARGB32(),
                       items: []),
                   TierRowModel(
                       id: 'D',
                       title: 'D',
-                      color: AppColors.tierD.value,
+                      color: AppColors.tierD.toARGB32(),
                       items: []),
                 ];
 

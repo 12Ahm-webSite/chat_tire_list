@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../viewmodel/chat_viewmodel.dart';
 import 'chat_room_view.dart';
 
 class ChatListView extends ConsumerWidget {

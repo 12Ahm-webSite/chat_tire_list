@@ -1,13 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// هنا نضع جميع Providers العامة للتطبيق
-/// مثل:
-/// - currentUserProvider
-/// - tierListProvider
-/// - chatProvider
-/// حتى يسهل إدارتها لاحقًا
+/// ══════════════════════════════════════════════════════
+/// App Providers — مركزية إدارة الحالة العامة
+/// ══════════════════════════════════════════════════════
 
-final exampleProvider = Provider<String>((ref) {
-  return "Hello from provider";
-});
-// يمكن إضافة المزيد من Providers هنا حسب الحاجة
+/// المستخدم الحالي — حالياً hardcoded، يُستبدل بـ Firebase Auth لاحقاً
+final currentUserIdProvider = Provider<String>((ref) => 'user123');
+
+/// اسم المستخدم الحالي
+final currentUserNameProvider = Provider<String>((ref) => 'أنت');
